@@ -2,7 +2,7 @@
 $LimitDate = Get-Date "01-01-2026"
 
 # Fetch active users from Jan2026
-$activeUsers = Get-ADUser -Filter "(Name -like '*NPI / TEPS*' -or  Name -like '*NPI / TELC*') -and SamAccountName -like '*.npiuser'" -Properties enabled, LastLogonDate |
+$activeUsers = Get-ADUser -Filter * -Properties enabled, LastLogonDate |
     Where-Object { $_.LastLogonDate -gt $LimitDate -and $_.Enabled -eq $true }
 # Display output
 #Write-Host "Inactive Users (Not logged in for $Days days):" -ForegroundColor Cyan
